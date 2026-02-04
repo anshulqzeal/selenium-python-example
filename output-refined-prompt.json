@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "repo_identifier": "selenium-python-example",
+  "user_id": "shiva",
+  "patterns": {
+    "page_object_pattern": {
+      "base_class": "BasePage",
+      "locator_style": "N/A",
+      "method_naming": "snake_case",
+      "wait_strategy": "WebDriverWait",
+      "example_code": "class SearchPage(BasePage):\n    def __init__(self, driver, wait):\n        self.url = \"https://duckduckgo.com/\"\n        self.locator = SearchPageLocators\n        super().__init__(driver, wait)"
+    },
+    "test_pattern": {
+      "framework": "pytest",
+      "class_based": true,
+      "fixtures": ["config", "init_driver"],
+      "setup_teardown": "yield",
+      "assertion_style": "assert",
+      "data_driven": false,
+      "example_code": "class TestSearch(BaseTest):\n    @pytest.fixture\n    def load_pages(self):\n        self.page = SearchPage(self.driver, self.wait)\n        self.page.go_to_search_page()"
+    },
+    "naming_conventions": {
+      "page_objects": "snake_case",
+      "tests": "Test*",
+      "locators": "N/A",
+      "methods": "snake_case",
+      "classes": "CamelCase"
+    },
+    "imports_template": [
+      "import pytest",
+      "from selenium import webdriver",
+      "from selenium.webdriver.support.wait import WebDriverWait",
+      "from pages.base_page import BasePage",
+      "from data.locators import SearchPageLocators"
+    ],
+    "common_utilities": []
+  },
+  "error": null
+}

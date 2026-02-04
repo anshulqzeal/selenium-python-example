@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "repo_identifier": "selenium-python-example",
+  "user_id": "shiva",
+  "patterns": {
+    "page_object_pattern": {
+      "base_class": "BasePage",
+      "locator_style": "N/A",
+      "method_naming": "snake_case",
+      "wait_strategy": "WebDriverWait",
+      "example_code": "class SearchPage(BasePage):\n    def __init__(self, driver, wait):\n        self.url = \"https://duckduckgo.com/\"\n        self.locator = SearchPageLocators\n        super().__init__(driver, wait)\n\n    def go_to_search_page(self):\n        self.go_to_page(self.url)\n\n    def check_title(self, title):\n        self.wait.until(EC.title_contains(title))"
+    },
+    "test_pattern": {
+      "framework": "pytest",
+      "class_based": true,
+      "fixtures": ["config", "init_driver"],
+      "setup_teardown": "pytest fixtures",
+      "assertion_style": "assert",
+      "data_driven": false,
+      "example_code": "class TestSearch(BaseTest):\n    @pytest.fixture\n    def load_pages(self):\n        self.page = SearchPage(self.driver, self.wait)\n        self.page.go_to_search_page()\n\n    def test_title(self, load_pages):\n        self.page.check_title(\"DuckDuckGo - \")"
+    },
+    "naming_conventions": {
+      "page_objects": "*.py",
+      "tests": "test_*.py",
+      "locators": "N/A",
+      "methods": "snake_case",
+      "classes": "PascalCase"
+    },
+    "imports_template": [
+      "import os",
+      "import warnings",
+      "import pytest",
+      "from selenium import webdriver",
+      "from webdriver_manager.chrome import ChromeDriverManager"
+    ],
+    "common_utilities": ["BaseTest", "BasePage"]
+  },
+  "error": null
+}
